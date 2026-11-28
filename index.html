@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>S24 Ultra camera presets</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f2f2ee;--panel:#fff;--ink:#17181a;--mute:#62666d;--line:#d9d9d2;--acc:#f2c230;--accink:#17181a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121417;--panel:#1b1e23;--ink:#ecebe6;--mute:#9a9ea6;--line:#2c3037}}
+:root[data-theme="dark"]{--bg:#121417;--panel:#1b1e23;--ink:#ecebe6;--mute:#9a9ea6;--line:#2c3037}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font:700 30px/1.1 "Barlow Semi Condensed",system-ui,sans-serif;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 18px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.tab{background:none;border:0;padding:10px 14px;font:600 17px "Barlow Semi Condensed",system-ui,sans-serif;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.row{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}
+.g{flex:none;background:none;border:0;font:600 16px "Barlow Semi Condensed",system-ui,sans-serif;color:var(--mute);padding:6px 8px;cursor:pointer}
+.g[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:3px;text-underline-offset:7px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accink);font-weight:500}
+.vf{color:#f4f3ee;padding:24px 22px;margin-bottom:12px;background:
+linear-gradient(var(--acc),var(--acc)) 0 0/26px 3px no-repeat,linear-gradient(var(--acc),var(--acc)) 0 0/3px 26px no-repeat,
+linear-gradient(var(--acc),var(--acc)) 100% 0/26px 3px no-repeat,linear-gradient(var(--acc),var(--acc)) 100% 0/3px 26px no-repeat,
+linear-gradient(var(--acc),var(--acc)) 0 100%/26px 3px no-repeat,linear-gradient(var(--acc),var(--acc)) 0 100%/3px 26px no-repeat,
+linear-gradient(var(--acc),var(--acc)) 100% 100%/26px 3px no-repeat,linear-gradient(var(--acc),var(--acc)) 100% 100%/3px 26px no-repeat,#0e1013}
+.vf h2{margin:0 0 16px;font:600 22px/1.2 "Barlow Semi Condensed",system-ui,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px}
+.cell small{display:block;color:#a3a8b0;font-size:13px}
+.cell b{display:block;font:700 30px/1.15 "Barlow Semi Condensed",system-ui,sans-serif}
+.cell b.s{font-size:21px;padding-top:6px}
+.tip{margin:18px 0 0;padding-top:14px;border-top:1px solid #2c3037;color:#d8d7d1}
+.acts{display:flex;gap:8px;margin-bottom:10px}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:9px 16px;font:500 16px Barlow,system-ui,sans-serif;cursor:pointer}
+.btn[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.note,.msg{color:var(--mute);font-size:14px;margin:8px 0}
+.msg{min-height:1.5em}
+.sec{font:600 20px "Barlow Semi Condensed",system-ui,sans-serif;margin:22px 0 6px}
+.sec:first-child{margin-top:0}
+.kv{margin:0;border-top:1px solid var(--line)}
+.kv div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
+.kv dt{margin:0}.kv dd{margin:0;font-weight:500;text-align:right}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:440px}
+th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mute);font-weight:500;font-size:14px}
+td:first-child{font-weight:500}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>S24 Ultra camera presets</h1>
+<p class="sub">Pro mode starting values for each situation. Adjust to the actual light.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="app"></div>
+</div>
+<script>
+var P=[
+["Bright daylight","Light","1x","50","1/1000","5500 K","12 / 50 MP","AF","Keep ISO low for maximum detail."],
+["Cloudy weather","Light","1x","100","1/250","6500 K","12 MP","AF","Raising the white balance warms up flat, bluish light."],
+["Sunset","Light","1x","50","1/500","6500 K","12 MP","AF","Lower exposure slightly to protect the sky colours."],
+["Landscape","Light","0.6x","50","1/500","5500 K","12 / 50 MP","AF","Ultra-wide for scale, 1x for the sharpest detail."],
+["Outdoor portrait","People","3x","100","1/500","5500 K","12 MP","AF","Stand with the light on your subject’s face."],
+["Indoor portrait","People","3x","400","1/125","4000 K","12 MP","AF","Face a window for softer, cleaner light."],
+["Night portrait","People","1x","800","1/125","4000 K","12 MP","AF","Ask your subject to hold still."],
+["Night street","Night","1x","800","1/60","3500 K","12 MP","AF","Brace the phone on a wall or rail."],
+["Astrophotography","Night","1x","1600","15 s","4000 K","12 MP","Manual, infinity","Use a tripod and a 2-second timer."],
+["Moon","Night","10x+","50","1/1000","5500 K","12 MP","AF","Keep exposure low so the craters show. Steady the phone."],
+["Fireworks","Night","1x","50","2 s","4500 K","12 MP","Manual, infinity","Use a tripod and point before the burst."],
+["Lightning","Night","1x","100","4 s","4500 K","12 MP","Manual, infinity","Use a tripod and wait with the shutter open."],
+["Light trails","Night","1x","50","8 s","4000 K","12 MP","Manual, infinity","A tripod is required."],
+["Concert","Night","3x","800","1/250","Auto","12 MP","AF","Stage lights change fast, so keep white balance on Auto."],
+["Sports","Action","5x","200","1/2000","Auto","12 MP","Tracking AF","Keep tracking autofocus on and shoot bursts."],
+["Fighter aircraft","Action","5x","100","1/2000","5500 K","12 MP","Tracking AF","Pan with the aircraft and keep it in the frame."],
+["Flying birds","Action","5x","400","1/2000","5500 K","12 MP","Tracking AF","Raise ISO before you lower the shutter speed."],
+["Flowers","Close","3x","100","1/250","5500 K","12 / 50 MP","AF","Get close with the 0.6x lens for macro."],
+["Food","Close","3x","200","1/125","4500 K","12 / 50 MP","AF","Shoot near a window and avoid the flash."],
+["Documents","Close","1x","100","1/125","Auto","12 MP","AF","Hold the phone straight above the page."],
+["Waterfall","Water","1x","50","1/2 s","5500 K","12 MP","AF","Use a tripod. In bright light add an ND filter."]
+].map(function(a){return{n:a[0],g:a[1],l:a[2],i:a[3],s:a[4],w:a[5],r:a[6],f:a[7],t:a[8]}});
+var G=["Saved","Light","People","Night","Action","Close","Water"];
+var V=[
+["Cinematic","4K 24 FPS","1/50","50–100"],["Normal video","4K 30 FPS","1/60","50–200"],["Travel vlog","4K 30 FPS","1/60","50–200"],
+["Sports","4K 60 FPS","1/120","100–400"],["Night video","4K 30 FPS","1/60","400–1600"],["Aircraft","4K 60 FPS","1/120","100–400"],
+["Slow motion","FHD 120 FPS","1/240","100–400"],["Maximum resolution","8K 30 FPS","1/60","50–100"]];
+var S1=[["Photo resolution","12 MP"],["Aspect ratio","4:3"],["Intelligent optimization","Maximum"],["Scene optimizer","On"],["Tracking autofocus","On"],["Grid lines","On"],["Auto HDR","On"],["Picture format","JPEG"],["Watermark","Off"],["Video stabilization","On"],["Default video","UHD 4K 30 FPS"]];
+var S2=[["Auto HDR","On"],["Picture softening","Off"],["Auto lens switching","On"],["Quick tap shutter","On"],["Prioritize focus over speed","On"],["Distortion correction","On"],["Adaptive pixel","On"],["Upscale digital zoom","Off"],["Camera timeout","2 minutes"]];
+var S3=[["Default resolution","12 MP"],["High-detail resolution","50 MP"],["Save format","RAW + JPEG"],["Grid lines and histogram","On"],["White balance","Manual"],["ND filter","On when needed"]];
+var tab="photo",grp="Light",sel=null,saved=new Set();
+try{saved=new Set(JSON.parse(localStorage.getItem("s24saved")||"[]"))}catch(e){}
+function persist(){try{localStorage.setItem("s24saved",JSON.stringify(Array.from(saved)))}catch(e){}}
+var app=document.getElementById("app"),tabs=document.getElementById("tabs");
+function kv(rows){return'<dl class="kv">'+rows.map(function(r){return'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>'}).join("")+'</dl>'}
+function photo(){
+var list=grp==="Saved"?P.filter(function(p){return saved.has(p.n)}):P.filter(function(p){return p.g===grp});
+var h='<div class="row">'+G.map(function(g){return'<button class="g" data-a="grp" data-v="'+g+'" aria-pressed="'+(g===grp)+'">'+g+'</button>'}).join("")+'</div>';
+if(!list.length)return h+'<p class="note">No saved presets yet. Open a preset and choose Save.</p>';
+var c=list.filter(function(p){return p.n===sel})[0]||list[0];
+h+='<div class="chips">'+list.map(function(p){return'<button class="chip" data-a="sel" data-v="'+p.n+'" aria-pressed="'+(p===c)+'">'+p.n+'</button>'}).join("")+'</div>';
+h+='<div class="vf"><h2>'+c.n+'</h2><div class="grid">'+
+[["Lens",c.l],["ISO",c.i],["Shutter",c.s],["White balance",c.w],["Focus",c.f],["Resolution",c.r]].map(function(x,k){return'<div class="cell"><small>'+x[0]+'</small><b'+(k>2?' class="s"':'')+'>'+x[1]+'</b></div>'}).join("")+
+'</div><p class="tip">'+c.t+'</p></div>';
+h+='<div class="acts"><button class="btn" data-a="save" data-v="'+c.n+'" aria-pressed="'+saved.has(c.n)+'">'+(saved.has(c.n)?'Saved':'Save')+'</button><button class="btn" data-a="copy" data-v="'+c.n+'">Copy settings</button></div><div class="msg" id="msg" role="status"></div>';
+h+='<p class="note">Open Camera → More → Pro, then enter these values. They are starting points: shift ISO and shutter speed to match the real light.</p>';
+return h}
+function video(){
+return'<div class="tw"><table><thead><tr><th>Situation</th><th>Resolution</th><th>Shutter</th><th>ISO</th></tr></thead><tbody>'+V.map(function(r){return'<tr><td>'+r.join('</td><td>')+'</td></tr>'}).join("")+'</tbody></table></div><p class="note">Open Camera → More → Pro Video. In bright sunlight an external ND filter helps keep cinematic shutter speeds without overexposing.</p>'}
+function setup(){
+return'<h2 class="sec">Camera settings</h2>'+kv(S1)+'<h2 class="sec">Camera Assistant</h2>'+kv(S2)+'<p class="note">Camera Assistant is a free add-on from Galaxy Store or Good Lock. For more natural colours, set optimization to Medium and Scene optimizer to Off.</p><h2 class="sec">Expert RAW</h2>'+kv(S3)+'<p class="note">Expert RAW is best for landscapes, sunsets, astrophotography and anything you plan to edit. Menu names differ between One UI versions, and these presets are applied by hand, not imported as a file.</p>'}
+function render(){
+tabs.innerHTML=[["photo","Photo"],["video","Video"],["setup","Setup"]].map(function(t){return'<button class="tab" role="tab" data-a="tab" data-v="'+t[0]+'" aria-selected="'+(tab===t[0])+'">'+t[1]+'</button>'}).join("");
+app.innerHTML=tab==="photo"?photo():tab==="video"?video():setup()}
+function copy(n){
+var p=P.filter(function(x){return x.n===n})[0],m=document.getElementById("msg");
+var t=p.n+": lens "+p.l+", ISO "+p.i+", shutter "+p.s+", WB "+p.w+", focus "+p.f+", "+p.r;
+function ok(){m.textContent="Copied."}
+function no(){m.textContent="Couldn’t copy. Select the values on screen instead."}
+try{navigator.clipboard.writeText(t).then(ok,no)}catch(e){no()}}
+function onTap(e){
+var t=e.target.closest("[data-a]");if(!t)return;
+var a=t.dataset.a,v=t.dataset.v;
+if(a==="copy"){copy(v);return}
+if(a==="tab")tab=v;else if(a==="grp"){grp=v;sel=null}else if(a==="sel")sel=v;
+else if(a==="save"){saved.has(v)?saved.delete(v):saved.add(v);persist()}
+render();
+var el=document.querySelector('[data-a="'+a+'"][data-v="'+v+'"]');if(el)el.focus()}
+app.addEventListener("click",onTap);tabs.addEventListener("click",onTap);
+render();
+</script>
+</body>
+</html>
